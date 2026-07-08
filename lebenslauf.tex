@@ -1,0 +1,397 @@
+\documentclass[a4paper,10.5pt]{article}
+
+% ------------------------------------------------------------
+% SPRACHE UND SCHRIFT
+% ------------------------------------------------------------
+\usepackage[ngerman]{babel}
+\usepackage{fontspec}
+
+% Sichere serifenlose Schrift mit sichtbarem Fettdruck in Overleaf
+\setmainfont{TeX Gyre Heros}[
+  BoldFont = TeX Gyre Heros Bold,
+  ItalicFont = TeX Gyre Heros Italic,
+  BoldItalicFont = TeX Gyre Heros Bold Italic
+]
+
+% ------------------------------------------------------------
+% SEITENLAYOUT
+% ------------------------------------------------------------
+\usepackage[
+  a4paper,
+  left=2.25cm,
+  right=1.90cm,
+  top=1.20cm,
+  bottom=1.55cm
+]{geometry}
+
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage{ragged2e}
+\usepackage{lastpage}
+\usepackage[hidelinks]{hyperref}
+
+% ------------------------------------------------------------
+% FARBEN
+% ------------------------------------------------------------
+\definecolor{cvblue}{HTML}{2E4F86}
+\definecolor{cvtext}{HTML}{222222}
+\definecolor{cvgray}{HTML}{5B6770}
+
+% ------------------------------------------------------------
+% ALLGEMEINE TYPOGRAFIE
+% ------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[R]{\textcolor{cvblue}{\footnotesize Seite \thepage/\pageref{LastPage}}}
+\fancyfoot[L]{\textcolor{cvgray}{\footnotesize Mohab Abbas -- Lebenslauf}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\frenchspacing
+\color{cvtext}
+
+% ------------------------------------------------------------
+% BULLETPOINTS
+% ------------------------------------------------------------
+\setlist[itemize]{
+  label=\textcolor{cvblue}{\textbullet},
+  leftmargin=0.42cm,
+  topsep=1pt,
+  itemsep=0.4pt,
+  parsep=0pt,
+  partopsep=0pt
+}
+
+% ------------------------------------------------------------
+% SPALTENRASTER
+% ------------------------------------------------------------
+\newlength{\datecol}
+\setlength{\datecol}{3.90cm}
+
+% Normaler Eintrag
+\newcommand{\cventry}[3]{%
+  \begin{tabularx}{\textwidth}{@{}p{\datecol}@{\hspace{0.35cm}}X@{}}
+    {\textcolor{cvgray}{#1}} &
+    \begin{minipage}[t]{\linewidth}
+      #2
+      #3
+    \end{minipage}
+  \end{tabularx}
+  \vspace{0.16cm}
+}
+
+% Engerer Eintrag
+\newcommand{\cventrytight}[3]{%
+  \begin{tabularx}{\textwidth}{@{}p{\datecol}@{\hspace{0.35cm}}X@{}}
+    {\textcolor{cvgray}{#1}} &
+    \begin{minipage}[t]{\linewidth}
+      #2
+      #3
+    \end{minipage}
+  \end{tabularx}
+  \vspace{0.14cm}
+}
+
+% Abschnittsüberschrift mit Linie
+\newcommand{\cvsection}[1]{%
+  \vspace{0.10cm}
+  \begin{tabularx}{\textwidth}{@{}l@{\hspace{0.35cm}}X@{}}
+    {\large\fontseries{b}\selectfont\addfontfeature{LetterSpace=6.0}\textcolor{cvblue}{\MakeUppercase{#1}}} &
+    \raisebox{0.55ex}{\textcolor{cvblue}{\rule{\linewidth}{0.8pt}}}
+  \end{tabularx}
+  \vspace{0.32cm}
+}
+
+% Station rechts fett
+\newcommand{\jobtitle}[1]{{\fontseries{b}\selectfont #1}\par}
+\newcommand{\subtitle}[1]{{\itshape\textcolor{cvgray}{#1}}\par}
+
+% ------------------------------------------------------------
+% KOPFBEREICH SEITE 1
+% ------------------------------------------------------------
+\newcommand{\makefirstpageheader}{%
+
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[cvblue]
+      (current page.north west)
+      rectangle
+      ([yshift=-6.25cm]current page.north east);
+  \end{tikzpicture}
+
+  \vspace*{-0.55cm}
+
+  \begin{minipage}[t]{0.66\textwidth}
+    {\fontsize{28}{32}\selectfont\fontseries{b}\selectfont\textcolor{white}{Mohab Abbas}}\\[0.35cm]
+
+    \begin{tabular}{@{}p{1.95cm}@{\hspace{0.3cm}}p{8.6cm}@{}}
+      \textcolor{white}{Anschrift} & \textcolor{white}{Josefstraße 5/6 \textbar{} 74336 Brackenheim}\\[0.08cm]
+      \textcolor{white}{Mobil}     & \textcolor{white}{0176/41360176}\\[0.08cm]
+      % HINWEIS: Vor dem Abschluss auf eine private E-Mail-Adresse umstellen,
+      % da die Hochschul-Adresse nach der Exmatrikulation ausläuft.
+      \textcolor{white}{E-Mail}    & \textcolor{white}{\href{mailto:Moabbas@stud.hs-heilbronn.de}{Moabbas@stud.hs-heilbronn.de}}\\[0.08cm]
+      \textcolor{white}{geb.}      & \textcolor{white}{23.11.1997 in Mannheim, Staatsangehörigkeit: Deutsch}\\[0.08cm]
+      \textcolor{white}{LinkedIn}  & \textcolor{white}{\href{https://www.linkedin.com/in/mohab-abbas-9543571b9/}{LinkedIn-Profil ansehen}}\\[0.08cm]
+      \textcolor{white}{Zertifikate} & \textcolor{white}{\href{https://www.linkedin.com/in/mohab-abbas-9543571b9/details/certifications/}{Zertifikate online ansehen}}
+    \end{tabular}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.25\textwidth}
+    \vspace*{-0.05cm}
+    {\setlength{\fboxsep}{2.5pt}\fcolorbox{white}{white}{\includegraphics[width=4.15cm,height=3.45cm,keepaspectratio]{bewerbungsfoto.jpg}}}
+  \end{minipage}
+
+  \vspace*{1.15cm}
+}
+
+% ------------------------------------------------------------
+% DOKUMENT
+% ------------------------------------------------------------
+\begin{document}
+
+\makefirstpageheader
+
+\cvsection{Profil}
+
+\vspace{-0.32cm}
+
+\begin{tabularx}{\textwidth}{@{}X@{}}
+Masterand im Studiengang Entrepreneurship an der Hochschule Heilbronn (Abschluss 2026) mit fachlichem Schwerpunkt Immobilienbewertung, Stipendiat der Dr. Arthur Pfungst-Stiftung (Frankfurt am Main) und ab Oktober 2026 Lehrbeauftragter der Hochschule Heilbronn. Meine Masterarbeit verbindet dynamische Investitionsrechnung (NPV, IRR) mit dem rechtlichen Rahmen der Modernisierungsmieterhöhung nach §559 BGB und einer empirischen Analyse des Frankfurter Mietspiegels. Praktische Bewertungserfahrung habe ich in der Mitarbeit an Restnutzungsdauergutachten und der Beurteilung von Ausstattungsstandards erworben. Strukturiertes, analytisches Arbeiten zeichnet mich ebenso aus wie der sichere Wechsel zwischen wirtschaftlicher, rechtlicher und technischer Perspektive. Mein Ziel: der Einstieg in die professionelle Immobilienbewertung.
+\end{tabularx}
+
+\cvsection{Berufliche Laufbahn}
+
+\cventry{ab 10/2026}{
+  \jobtitle{Hochschule Heilbronn - Fakultät International Business}
+  \subtitle{Lehrauftrag / Dozent (zugesagt)}
+}{
+  \begin{itemize}
+    \item Lehrveranstaltung im Fach Cultural and Economic Area Studies: Orient
+    \item Vermittlung interkultureller und religiöser Kompetenz im Kontext des International Business in der Region Orient
+  \end{itemize}
+}
+
+\cventry{04/2026 -- 08/2026}{
+  \jobtitle{Eigenheimberatung Keppeler GmbH}
+  \subtitle{Werkstudent Immobilienbewertung}
+}{
+  \begin{itemize}
+    \item Mitwirkung bei der Erstellung von Restnutzungsdauergutachten und bewertungsrelevanten Unterlagen
+    \item Recherche und Analyse von Markt-, Standort- und Objektunterlagen
+    \item Unterstützung bei Objektbesichtigungen sowie Dokumentation bewertungsrelevanter Objektmerkmale
+    \item Vergabe und Plausibilisierung von Modernisierungspunkten zur Einschätzung der Restnutzungsdauer
+    \item Ermittlung und Beurteilung von Ausstattungsstandards anhand technischer Merkmale, Unterlagen und Fotodokumentationen
+  \end{itemize}
+}
+
+\cventry{09/2024 -- 03/2025}{
+  \jobtitle{GLS Sprachenzentrum -- Centre GLS de Langue Allemande, Rabat}
+  \subtitle{Deutschlehrer (Nebentätigkeit, parallel zum Auslandssemester in Rabat)}
+}{
+  \begin{itemize}
+    \item Durchführung von Deutschkursen auf Niveau B2 für erwachsene Lernende (Kursgröße: 35 Teilnehmende)
+    \item Vorbereitung und Vermittlung von Lehrinhalten sowie Lernstandskontrolle
+  \end{itemize}
+}
+
+\cventry{02/2023 -- 08/2023}{
+  \jobtitle{Global Access Ltd., Kairo}
+  \subtitle{Praktikum, Internationale Logistik und Spedition}
+}{
+  \begin{itemize}
+    \item Abwicklung von Seefracht-Exporten, Buchung und Erstellung von B/L-Entwürfen
+    \item Prüfung und Aufbereitung von Versand- und Zollunterlagen, Commercial Invoice und Packlisten
+    \item Sendungsverfolgung und Lösung von Verzögerungen in der Lieferkette
+  \end{itemize}
+}
+
+\cventry{06/2022 -- 08/2022}{
+  \jobtitle{Kaufland Dienstleistung GmbH \& Co. KG}
+  \subtitle{Werkstudent im Bereich internationaler Einkauf Frische}
+}{
+  \begin{itemize}
+    \item Eigenständige Vorbereitung, Erstellung und Prüfung von Lieferverträgen mit nationalen und internationalen Lieferanten
+    \item Erstellung und Auswertung von Markt-, Wettbewerbs- und Preisanalysen als Entscheidungsgrundlage für Einkaufsverhandlungen
+    \item Aufbereitung von Statistiken, Reportings und Projektunterlagen zur Bewertung von Lieferantenkonditionen
+    \item Artikelanlage und Artikelpflege in SAP, Mitwirkung bei der Konzeption von Eigenverpackungen
+  \end{itemize}
+}
+
+\cventry{03/2021 -- 08/2021}{
+  \jobtitle{FrieslandCampina Germany GmbH}
+  \subtitle{Praktikum im Beschwerdemanagement (Complaints Management)}
+}{
+  \begin{itemize}
+    \item Entgegennahme und Bearbeitung von Endverbraucheranfragen und Reklamationen, schriftlich und telefonisch
+    \item Monatliche Auswertung der Reklamationen in enger Zusammenarbeit mit Qualitätssicherung und Marketing
+  \end{itemize}
+}
+
+\cventry{05/2019 -- Heute}{
+  \jobtitle{Stadt Brackenheim, Theodor-Heuss-Museum}
+  \subtitle{Museumsaufsicht und Museumsführungen (Nebentätigkeit)}
+}{
+  \begin{itemize}
+    \item Kassen- und Eintrittsformalitäten sowie Durchführung von Museumsführungen zu Leben und Werk Theodor Heuss'
+  \end{itemize}
+}
+
+\cvsection{Ausbildung}
+
+\cventry{10/2023 -- Heute}{
+  \jobtitle{Masterstudium an der Hochschule Heilbronn}
+  \subtitle{Master in Entrepreneurship, Master of Science}
+}{
+  Abgabe der Masterarbeit: Juli 2026, Abschluss: voraussichtlich 2026, aktueller Notendurchschnitt: 2,0\\
+  Gefördert durch ein Stipendium der Dr. Arthur Pfungst-Stiftung (Frankfurt am Main)\\
+  Masterarbeit: Anwendung von Target Investing in der Bestandssanierung von Wohnungen für die Generation Z, am Fallbeispiel eines Mehrfamilienhauses der Dr. Arthur Pfungst-Stiftung\\
+  Methodischer Kern: dynamische Investitionsrechnung (NPV, IRR), rechtlicher Rahmen der Mieterhöhung nach Modernisierung (§559 BGB), Analyse des Frankfurter Mietspiegels und empirische Erhebung zu Ausstattungspräferenzen der Generation Z
+  \begin{itemize}
+    \item Auslandssemester (09/2024 -- 03/2025): Commerce international, Université Internationale de Rabat, Marokko
+  \end{itemize}
+}
+
+\cventry{10/2019 -- 02/2023}{
+  \jobtitle{Bachelorstudium an der Hochschule Heilbronn}
+  \subtitle{Internationale Betriebswirtschaft -- Interkulturelle Studien, Bachelor of Arts}
+}{
+  Abschluss: Bachelor of Arts (B.A.), Note: 1,7\\
+  Schwerpunkte: Human Resource Management und International Management\\
+  Bachelorarbeit: Der Beitrag des Desertec-Projekts zur deutschen Energiewende: Potenzialanalyse und Entwicklungschancen erneuerbarer Energien
+}
+
+\cventrytight{10/2017 -- 07/2018}{
+  \jobtitle{Universität Stuttgart}
+  \subtitle{Immobilientechnik und Immobilienwirtschaft, 2 Fachsemester}
+}{
+  Module unter anderem: Baukonstruktion, Grundlagen der Darstellung und Konstruktion, Grundlagen der Betriebswirtschaftslehre
+}
+
+\cventry{09/2014 -- 07/2017}{
+  \jobtitle{Naturwissenschaftliches Abitur an der Johann-Jakob-Widmann-Schule}
+}{
+  Profil Umwelttechnik (Schwerpunkte u.a. erneuerbare Energien, Bauphysik, Dämmung und Feuchteschutz, Wärmepumpen, Brennwerttechnik). Abschluss: Abitur
+}
+
+\cvsection{Weiterbildung \& Zertifikate}
+
+\cventry{03/2024 -- 09/2024}{
+  \jobtitle{TH Brandenburg -- University of Applied Sciences}
+  \subtitle{SAP MM -- Bezugsquellenfindung und Beschaffung mit SAP S/4HANA}
+}{
+  Hochschulzertifikat, 6 ECTS, Note: 1,7. Vollständige Lösung aller Fallstudien in einer produktiven SAP S/4HANA-Systemlandschaft: Customizing und Organisationsebenen, Stammdaten, Preisfindung und Bezugsquellen sowie Beschaffungs-, Wareneingangs- und Rechnungsprüfungsabwicklung.
+}
+
+\cventry{03/2023 -- 09/2023}{
+  \jobtitle{TH Brandenburg -- University of Applied Sciences}
+  \subtitle{Enterprise Resource Planning mit SAP S/4HANA (TS410)}
+}{
+  Hochschulzertifikat, 6 ECTS, Note: 1,7. Bearbeitung sämtlicher Geschäftsprozessfallstudien direkt in einem produktiven SAP S/4HANA-System: Logistik (MM, PP, SD, PS), Rechnungswesen (FI, CO), HCM sowie SAP BW und BO.
+}
+
+\cvsection{Ehrenamtliches Engagement}
+
+\cventrytight{01/2015 -- Heute}{
+  \jobtitle{Stabsstelle für Integration, Brackenheim}
+  \subtitle{Ehrenamtlicher Mitarbeiter}
+}{
+  \begin{itemize}
+    \item Ansprechpartner für Migranten bei der Integration, sprachlich und kulturell sowie im Asylverfahren
+    \item Hilfe beim Ausfüllen und Übersetzen von Unterlagen, Begleitung und Beratung bei Behördenterminen
+  \end{itemize}
+}
+
+\cventrytight{05/2020 -- 11/2020}{
+  \jobtitle{Schülerhilfe in Brackenheim}
+  \subtitle{Lehrkraft}
+}{
+  \begin{itemize}
+    \item Nachhilfe in Mathematik, Deutsch, Englisch und Biologie zur Unterstützung schulischer Ziele
+  \end{itemize}
+}
+
+\cventrytight{03/2015 -- 12/2015}{
+  \jobtitle{Diakonische Bezirksstelle Brackenheim}
+  \subtitle{Freiwilliges Engagement}
+}{
+  \begin{itemize}
+    \item Kundenbetreuung, Bestellung und Einräumen von Fair-Trade-Produkten, Vertretung der Marktleitung
+    \item Kassenführung und -abrechnung, Organisation der Spendenannahme und des Tafel-Mobils
+  \end{itemize}
+}
+
+\cvsection{Kenntnisse \& Fähigkeiten}
+
+\begin{tabularx}{\textwidth}{@{}p{\datecol}@{\hspace{0.35cm}}X@{}}
+  {\fontseries{b}\selectfont Fremdsprachen} &
+  Deutsch -- Muttersprache\\
+  & Englisch -- gute bis sehr gute Kenntnisse (Cambridge English B2 First, 175 Punkte, 2025)\\
+  & Arabisch -- muttersprachliches Niveau\\
+  & Französisch -- Grundkenntnisse (B1), Auslandssemester in Rabat
+\end{tabularx}
+
+\vspace{0.14cm}
+
+\begin{tabularx}{\textwidth}{@{}p{\datecol}@{\hspace{0.35cm}}X@{}}
+  {\fontseries{b}\selectfont PC-Kenntnisse} &
+  Microsoft Office, insbesondere Word, Excel und PowerPoint\\
+  & SAP S/4HANA, SAP TS410, SAP MM, SAP BW\\
+  & IBM SPSS -- gute Kenntnisse\\
+  & Citavi -- wissenschaftliches Arbeiten\\
+  & Adobe Photoshop -- gute Kenntnisse\\
+  & KI-gestütztes Arbeiten: sicherer Einsatz von LLM-Tools (u.\,a. Claude, ChatGPT) für Analyse, Recherche und Dokumentenerstellung
+\end{tabularx}
+
+\vspace{0.14cm}
+
+\begin{tabularx}{\textwidth}{@{}p{\datecol}@{\hspace{0.35cm}}X@{}}
+  {\fontseries{b}\selectfont Fachliche Kenntnisse} &
+  Immobilienbewertung, Restnutzungsdauergutachten und Ausstattungsstandardbeurteilung\\
+  & Modernisierungspunkte, Objektunterlagenanalyse und Fotodokumentation\\
+  & Dynamische Investitionsrechnung (NPV, IRR), Mietrecht (§559 BGB), Mietspiegelanalyse
+\end{tabularx}
+
+\vspace{0.14cm}
+
+\begin{tabularx}{\textwidth}{@{}p{\datecol}@{\hspace{0.35cm}}X@{}}
+  {\fontseries{b}\selectfont Qualifikationen} &
+  Erlaubnis nach §34c GewO (Immobilienmakler)\\
+  & Sachkundeprüfung nach §34a GewO (Bewachungsgewerbe)\\
+  & Sachkundeprüfung nach §34i GewO (Immobiliardarlehensvermittlung) -- in Vorbereitung, Prüfung 2026
+\end{tabularx}
+
+\vspace{0.14cm}
+
+\begin{tabularx}{\textwidth}{@{}p{\datecol}@{\hspace{0.35cm}}X@{}}
+  {\fontseries{b}\selectfont Stipendium} &
+  Stipendium der Dr. Arthur Pfungst-Stiftung (Frankfurt am Main) sowie Stiftungsstipendium der Hochschule Heilbronn
+\end{tabularx}
+
+\vspace{0.14cm}
+
+\begin{tabularx}{\textwidth}{@{}p{\datecol}@{\hspace{0.35cm}}X@{}}
+  {\fontseries{b}\selectfont Führerschein} & Klasse B, BE
+\end{tabularx}
+
+\vspace{0.14cm}
+
+\begin{tabularx}{\textwidth}{@{}p{\datecol}@{\hspace{0.35cm}}X@{}}
+  {\fontseries{b}\selectfont Referenzen} & Prof. Dr. Lars Gaiser, Hochschule Heilbronn \quad Dr. Petra Matern, Dr. Arthur Pfungst-Stiftung
+\end{tabularx}
+
+\vspace{0.18cm}
+
+\includegraphics[width=3.0cm]{unterschrift.png}
+
+\vspace{0.10cm}
+
+% HINWEIS: Für versendete Bewerbungen \today durch ein festes Datum ersetzen,
+% z. B. "6. Juli 2026", damit sich das Datum nicht bei jedem Kompilieren ändert.
+Mohab Abbas, Brackenheim, den \today
+
+\end{document}
