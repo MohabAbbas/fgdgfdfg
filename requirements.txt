@@ -26,3 +26,7 @@ aiohttp==3.13.3
 # updating to aiodns==3.2.0 is incompatible (and failing CI)
 # raises RuntimeError: aiodns needs a SelectorEventLoop on Windows. See more: https://github.com/saghul/aiodns/issues/86
 aiodns==3.1.1   # used by aiohttp
+
+# PDF generation
+# requires the Pango system library at runtime (see Dockerfile), pure-python wheel otherwise
+weasyprint==69.0

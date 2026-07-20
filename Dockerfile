@@ -57,6 +57,8 @@ RUN apt-get update \
         libatlas-base-dev \
         libopenjp2-7 \
         libtiff-dev \
+        libpango-1.0-0 \
+        libpangoft2-1.0-0 \
     && rm -rf /var/lib/apt/lists/* \
     && chmod +x docker-entrypoint.sh \
     && chmod +x tunnel.sh
